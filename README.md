@@ -12,6 +12,8 @@ A beginner's course in art history: a prologue and nine chapters, walking five t
 
 ## Prologue · Prehistoric Art
 
+![Featured work](images/prehistoric.jpg)
+
 *Before History · c. 100,000 – 3100 BCE — "The first marks — why humans started making images at all."*
 
 Art begins tens of thousands of years before writing: engraved ochre and shell beads at Blombos Cave (100,000–73,000 years ago), figurative painting in Sulawesi (c. 51,000 years ago), Chauvet (c. 36,000 years ago), the Lion-Man, Lascaux (c. 17,000 years ago), the Venus of Willendorf. Why it was made — hunting magic, ritual, teaching, storytelling — is guesswork: no written records survive. Then hunter-gatherers raise Göbekli Tepe (c. 9500 BCE) and Stonehenge, and around 3100 BCE Egypt begins.
@@ -39,6 +41,8 @@ Art begins tens of thousands of years before writing: engraved ochre and shell b
 3. Why do we hesitate over what cave paintings mean? → *No written records survive, so interpretation is informed guesswork.*
 
 ## Chapter I · Ancient Egypt & the Ancient World
+
+![Featured work](images/egypt.webp)
 
 *The Ancient World · c. 3100 – 30 BCE — "Art built for eternity — gods, pharaohs, and the afterlife."*
 
@@ -69,6 +73,8 @@ For 3,000 years Egyptian art kept stable rules, because it was functional — ma
 
 ## Chapter II · Classical Greece & Rome
 
+![Featured work](images/classical.jpg)
+
 *The Classical World · c. 800 BCE – 476 CE — "The invention of naturalism: balance, proportion, and the ideal body."*
 
 The Greek question was "does it look true?" — answered with contrapposto, ideal proportion, and the classical orders (Doric, Ionic, Corinthian); the Parthenon refines its columns to correct optical illusions. Rome absorbs Greek art and adds hard-headed realistic portraiture, triumphal arches, and the Pantheon's concrete dome with its open oculus.
@@ -98,6 +104,8 @@ The Greek question was "does it look true?" — answered with contrapposto, idea
 
 ## Chapter III · Medieval & Byzantine Art
 
+![Featured work](images/medieval.webp)
+
 *The Middle Ages · c. 476 – 1400 — "Art as a window to heaven: gold, glass, and soaring stone."*
 
 In a Christian society where most could not read, images taught and mediated faith. Byzantine icons and gold mosaics are frontal, weightless, timeless. Gothic engineering — pointed arches, ribbed vaults, flying buttresses — turns cathedral walls into windows (Chartres, rebuilt after the 1194 fire). Islamic art, avoiding figures in religious settings, raises geometry, calligraphy, and pattern to a supreme level.
@@ -125,6 +133,8 @@ In a Christian society where most could not read, images taught and mediated fai
 3. What did Islamic religious art develop instead of figures? → *It generally avoided figures in religious settings and perfected calligraphy, geometry, and pattern.*
 
 ## Chapter IV · The Renaissance
+
+![Featured work](images/renaissance.webp)
 
 *Rebirth of the Classical World · c. 1400 – 1600 — "Perspective, anatomy, and the artist as genius."*
 
@@ -156,6 +166,8 @@ Italian city-states revive classical antiquity and human confidence. Brunellesch
 
 ## Chapter V · Baroque & the Dutch Golden Age
 
+![Featured work](images/baroque.webp)
+
 *Drama and Light · c. 1600 – 1750 — "Movement, spectacle, and light bursting out of darkness."*
 
 Baroque theatricality is backed by the Catholic Church answering the Reformation, and by absolute monarchs like Louis XIV: Caravaggio's spotlit street people act out Bible scenes; Bernini carves the Ecstasy of Saint Teresa (1647–1652); Versailles dazzles. In the Protestant Dutch Republic, a middle-class market buys landscapes, still lifes, and interiors instead — Vermeer, and Rembrandt's psychology.
@@ -185,6 +197,8 @@ Baroque theatricality is backed by the Catholic Church answering the Reformation
 3. What did the Dutch art market run on? → *A prosperous middle class buying landscapes, still lifes, and domestic scenes for their homes.*
 
 ## Chapter VI · Revolution & Romance
+
+![Featured work](images/romance.jpg)
 
 *Neoclassicism, Romanticism, Realism · c. 1750 – 1860 — "Reason and revolution — then feeling strikes back."*
 
@@ -216,6 +230,8 @@ Pompeii is rediscovered and Neoclassicism becomes the house style of revolutions
 
 ## Chapter VII · Impressionism & Post-Impressionism
 
+![Featured work](images/impressionism.jpg)
+
 *Painting Modern Life · c. 1860 – 1900 — "Out of the studio, into the light."*
 
 In 1874 a group of artists exhibits independently; a critic mocks Monet's Impression, Sunrise and names a movement. En plein air painting is enabled by paint tubes, portable easels, synthetic pigments, and Japanese prints; the subject is modern Paris life. The Post-Impressionists then split four ways: Seurat's pointillist system, Cézanne's structure, Van Gogh's emotion, Gauguin's symbol.
@@ -246,6 +262,8 @@ In 1874 a group of artists exhibits independently; a critic mocks Monet's Impres
 
 ## Chapter VIII · Modern Movements
 
+![Featured work](images/modern.jpg)
+
 *The Avant-Gardes · c. 1900 – 1945 — "Every rule gets broken — on purpose, and in manifestos."*
 
 Fauvism (1905) unleashes arbitrary colour; Cubism (from 1907, Picasso and Braque) shows several viewpoints at once and switches off the single Renaissance viewpoint. Kandinsky and Mondrian take painting abstract. The First World War brings Dada, and Duchamp's Fountain (1917) — a readymade. Surrealism mines dreams and the unconscious; in 1937 Picasso answers the bombing of Guernica.
@@ -275,6 +293,8 @@ Fauvism (1905) unleashes arbitrary colour; Cubism (from 1907, Picasso and Braque
 3. Why is Guernica in black, white, and grey? → *It evokes newsprint and newsreel, stripping the scene to stark moral contrast.*
 
 ## Chapter IX · Modern Times: Pop to Contemporary
+
+![Featured work](images/contemporary.jpg)
 
 *Art After 1945 · 1945 – today — "Art moves to New York, eats the supermarket, and goes global."*
 
@@ -308,4 +328,4 @@ After the war the centre shifts from Paris to New York: Abstract Expressionists 
 
 *The path is a suggestion, not a lock — any chapter can be opened at any time.*
 
-*Exported from the Art History 101 learning space. Curriculum: 10 chapters · 40 artworks · 44 key figures · 40 key ideas · 30 quiz questions. (Artwork images and the Chinese edition live in the original Muse space.)*
+*Exported from the Art History 101 learning space. Curriculum: 10 chapters · 40 artworks · 44 key figures · 40 key ideas · 30 quiz questions, with all 40 artwork images in `images/`. (The Chinese edition lives in the original Muse space.)*
