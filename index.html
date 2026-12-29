@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art History 101 — From the First Marks to Now</title>
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#ffffff; --ink:#23272e; --muted:#5f6a75; --line:#e3dac8;
+    --accent:#8a6d3b; --accent2:#4a5d23; --ok:#1e8e4f; --learn:#d98e04;
+    --chip:#f1e9d8; --shadow:0 2px 10px rgba(60,45,10,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#17181a; --card:#202226; --ink:#eef0f2; --muted:#9aa3ad; --line:#34373d; --chip:#2a2c30; --shadow:0 2px 10px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",-apple-system,serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,#5d4a22,#8a6d3b 55%,#4a5d23);color:#fff;padding:28px 18px 22px;text-align:center}
+  header h1{margin:0;font-size:29px;letter-spacing:.3px}
+  header p{margin:6px 0 0;opacity:.93;font-size:15px}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  nav.tabs button{flex:1;min-width:100px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:15px;cursor:pointer;box-shadow:var(--shadow)}
+  nav.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .lesson-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;box-shadow:var(--shadow)}
+  .lesson-card:hover{border-color:var(--accent)}
+  .lesson-card .t{font-weight:700}
+  .lesson-card .s{color:var(--muted);font-size:13.5px;font-family:-apple-system,sans-serif}
+  .done-badge{color:var(--ok);font-weight:700;font-size:13px;white-space:nowrap;font-family:-apple-system,sans-serif}
+  section.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+  section.panel h3{margin:0 0 10px;font-size:18px;color:var(--accent)}
+  .work{border-top:1px solid var(--line);padding:12px 0}
+  .work:first-of-type{border-top:none}
+  .work .wt{font-weight:700;font-size:16.5px}
+  .work .wm{color:var(--muted);font-size:14px}
+  .work .wn{margin-top:5px;font-size:15px}
+  .kind{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 9px;font-size:12px;font-family:-apple-system,sans-serif;margin-bottom:4px}
+  .backbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;box-shadow:var(--shadow);font-family:-apple-system,sans-serif}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;font-family:-apple-system,sans-serif}
+  .rowbtns button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
+  .rowbtns button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .flash{perspective:900px;margin:16px auto;max-width:540px;font-family:-apple-system,sans-serif}
+  .flash-inner{position:relative;min-height:230px;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;overflow:auto}
+  .face.back{transform:rotateY(180deg)}
+  .face .big{font-size:24px;font-weight:700}
+  .face .small{color:var(--muted);margin-top:8px;font-size:15px}
+  .statebtns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;font-family:-apple-system,sans-serif}
+  .statebtns button{border-radius:999px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+  .statebtns button.sel-learning{border-color:var(--learn);color:var(--learn);font-weight:700}
+  .statebtns button.sel-known{border-color:var(--ok);color:var(--ok);font-weight:700}
+  .prog{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:8px 0}
+  .prog i{display:block;height:100%;background:var(--ok)}
+  .quizq{font-size:18.5px;font-weight:700;margin:10px 0}
+  .opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;font-size:15.5px;font-family:-apple-system,sans-serif}
+  .opt.right{border-color:var(--ok);background:rgba(30,142,79,.12)}
+  .opt.wrong{border-color:#b03a2e;background:rgba(176,58,46,.10)}
+  .muted{color:var(--muted)} .center{text-align:center}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 14px 34px;font-family:-apple-system,sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <h1>Art History 101</h1>
+  <p>From the First Marks to Now · A prologue and nine chapters · 40 artworks · 30 quiz questions</p>
+</header>
+<div class="wrap">
+  <nav class="tabs">
+    <button id="tab-chapters" class="active" onclick="showView('chapters')">🏛 Chapters</button>
+    <button id="tab-cards" onclick="startCards('works')">🃏 Flashcards</button>
+    <button id="tab-quiz" onclick="startQuiz()">📝 Quiz</button>
+  </nav>
+  <div id="view-chapters"></div>
+  <div id="view-chapter" style="display:none"></div>
+  <div id="view-cards" style="display:none"></div>
+  <div id="view-quiz" style="display:none"></div>
+  <p class="muted center" style="margin-top:24px">The path is a suggestion, not a lock — any chapter can be opened at any time.</p>
+</div>
+<footer>Art History 101 · Progress is saved in this browser · The bilingual edition (English / 中文） and artwork images live in the original Muse space.</footer>
+<script>
+"use strict";
+/* ============ CURRICULUM DATA ============ */
+const CHAPTERS = [
+{id:"prehistoric",numeral:"Prologue",title:"Prehistoric Art",period:"Before History",dates:"c. 100,000 – 3100 BCE",tagline:"The first marks — why humans started making images at all.",
+ intro:"Art begins tens of thousands of years before writing: engraved ochre and shell beads at Blombos Cave (100,000–73,000 years ago), figurative painting in Sulawesi (c. 51,000 years ago), Chauvet (c. 36,000 years ago), the Lion-Man, Lascaux (c. 17,000 years ago), the Venus of Willendorf. Why it was made — hunting magic, ritual, teaching, storytelling — is guesswork: no written records survive. Then hunter-gatherers raise Göbekli Tepe (c. 9500 BCE) and Stonehenge, and around 3100 BCE Egypt begins.",
+ ideas:["Art begins tens of thousands of years before writing, farming, or cities.","The materials are the earth itself — ochre, charcoal, manganese — ground, brushed, or blown onto stone.","Animals dominate the imagery.","We can date the art precisely, but why it was made is informed guesswork — no written records survive."],
+ figures:[["The Lascaux teenagers","Marcel Ravidat and three friends found the cave in 1940, searching for a lost dog."],["Marcelino de Sautuola","Spanish landowner whose daughter spotted the Altamira bison in 1879; experts dismissed them as fakes for 20 years."],["Klaus Schmidt","Excavated Göbekli Tepe from 1995: a hunter-gatherer sanctuary older than farming."]],
+ works:[["Featured","Hall of the Bulls, Lascaux","Paleolithic artists of the Dordogne","c. 17,000 years ago","Mineral pigment — ochre, charcoal, manganese — on limestone","Lascaux Cave, Dordogne, France (original closed; replica Lascaux IV nearby)","A bull over 5 m long; profile body with both horns shown front-on — the 'most informative angle,' later systematised by the Egyptians."],
+ ["Companion","Venus of Willendorf","Unknown Paleolithic sculptor","c. 28,000–25,000 BCE","Oolitic limestone with traces of red ochre; 11 cm tall","Natural History Museum, Vienna","No face, a woven-looking cap, emphasised breasts, belly and hips; often read as a fertility charm, one of dozens of 'Venus' figurines."],
+ ["Also see","Stonehenge","Neolithic builders of Wessex","c. 3000–2000 BCE","Sarsen and bluestone megaliths","Salisbury Plain, Wiltshire, England","Built in stages over ~1,500 years, solstice-aligned; the bluestones were hauled ~150 miles from Wales."],
+ ["Also see","Altamira Cave","Paleolithic artists of Cantabria","c. 36,000–13,000 BCE","Polychrome pigment on limestone ceiling","Altamira Cave, Santillana del Mar, Spain","Bison moulded around the natural bulges of the ceiling; reported in 1879, experts refused to believe it."]],
+ quiz:[["How old are the earliest artworks, like the Blombos engraved ochre?","Around 73,000–100,000 years old"],["Why is Göbekli Tepe startling?","Huge carved stone pillars raised by hunter-gatherers before farming, villages, or writing"],["Why do we hesitate over what cave paintings mean?","No written records survive, so interpretation is informed guesswork"]]},
+{id:"egypt",numeral:"Chapter I",title:"Ancient Egypt & the Ancient World",period:"The Ancient World",dates:"c. 3100 – 30 BCE",tagline:"Art built for eternity — gods, pharaohs, and the afterlife.",
+ intro:"For 3,000 years Egyptian art kept stable rules, because it was functional — made for gods, pharaohs, and the afterlife, not for novelty. Its tools: the composite view and hierarchical scale. Around it, Mesopotamia's ziggurats and palace reliefs and Persepolis set the monumental template.",
+ ideas:["Art serves gods, pharaoh, and the afterlife — permanence over originality.","Composite view: each body part shown from its most recognisable angle.","Hierarchical scale: the most important figure is the biggest.","Strict canons kept the style stable for 3,000 years."],
+ figures:[["Khufu","The Great Pyramid of Giza, c. 2560 BCE."],["Hatshepsut","Female pharaoh; the Deir el-Bahari mortuary temple."],["Akhenaten & Nefertiti","The heretic pharaoh and his queen; a softer, naturalistic style."],["Tutankhamun","A minor king whose tomb was found almost intact in 1922."]],
+ works:[["Featured","Funerary Mask of Tutankhamun","Egyptian royal workshops","c. 1323 BCE","Gold inlaid with glass and semiprecious stones","Grand Egyptian Museum, Giza","An idealised divine face — nemes headdress, cobra and vulture, false beard: a portrait of kingship itself."],
+ ["Companion","The Seated Scribe","Old Kingdom court sculptor","c. 2620–2500 BCE","Painted limestone, eyes inlaid with quartz and rock crystal","Louvre Museum, Paris","A working official, papyrus on his knees; sagging belly and alert eyes — status dictated stiffness."],
+ ["Also see","The Great Sphinx and Pyramids of Giza","Old Kingdom workshops","c. 2560–2540 BCE","Limestone","Giza plateau, Egypt",""],
+ ["Also see","Bust of Nefertiti","Attributed to the workshop of Thutmose","c. 1345 BCE","Painted limestone","Neues Museum, Berlin",""]],
+ quiz:[["Why did Egyptian art change so little for 3,000 years?","It was made to serve gods and the afterlife — permanence and correct form mattered more than novelty"],["A pharaoh drawn much larger than everyone else is an example of…","Hierarchical scale"],["What is the composite view?","Each body part shown from its most recognisable angle — profile head, front-on eye and shoulders"]]},
+{id:"classical",numeral:"Chapter II",title:"Classical Greece & Rome",period:"The Classical World",dates:"c. 800 BCE – 476 CE",tagline:"The invention of naturalism: balance, proportion, and the ideal body.",
+ intro:"The Greek question was 'does it look true?' — answered with contrapposto, ideal proportion, and the classical orders (Doric, Ionic, Corinthian); the Parthenon refines its columns to correct optical illusions. Rome absorbs Greek art and adds hard-headed realistic portraiture, triumphal arches, and the Pantheon's concrete dome with its open oculus.",
+ ideas:["Naturalism: art that looks true to life.","Contrapposto — weight shifted onto one leg.","Ideal proportion, and the classical orders.","Rome spreads Greek forms and adds realistic portraiture."],
+ figures:[["Phidias","Directed the Parthenon's decoration; the colossal Athena."],["Polykleitos","The 'Canon' of proportion; the Spear Bearer (Doryphoros)."],["Praxiteles","Softer, sensuous figures; the first famous female nude."],["Augustus","First Roman emperor; portrait statues as political messaging."]],
+ works:[["Featured","The Parthenon","Iktinos and Kallikrates, architects; Phidias, sculptural director","447–432 BCE","Pentelic marble","Acropolis, Athens","A Doric temple to Athena that corrects optical illusions — the columns bulge, tilt, and vary; the frieze showed Athenians themselves in procession."],
+ ["Companion","Venus de Milo","Attributed to Alexandros of Antioch","c. 150–125 BCE","Parian marble","Louvre Museum, Paris","Hellenistic, with a slow spiral twist; her arms were lost when she was unearthed on Milos in 1820."],
+ ["Also see","Discobolus (Discus Thrower)","Myron (Roman marble copy of a Greek bronze)","c. 450 BCE","Marble copy of a bronze original","Palazzo Massimo, Rome",""],
+ ["Also see","The Pantheon","Commissioned under Hadrian","c. 118–125 CE","Concrete and brick, marble-faced","Rome","The largest unreinforced concrete dome of the ancient world, lit by its open oculus."]],
+ quiz:[["What is contrapposto?","A stance with weight shifted onto one leg — relaxed and natural"],["Why are the Parthenon's columns not perfectly straight?","Subtle curves correct optical illusions, so the temple looks perfectly regular"],["How did Roman art differ from Greek art?","It adopted Greek forms but turned them to practical and political uses, including realistic portraiture"]]},
+{id:"medieval",numeral:"Chapter III",title:"Medieval & Byzantine Art",period:"The Middle Ages",dates:"c. 476 – 1400",tagline:"Art as a window to heaven: gold, glass, and soaring stone.",
+ intro:"In a Christian society where most could not read, images taught and mediated faith. Byzantine icons and gold mosaics are frontal, weightless, timeless. Gothic engineering — pointed arches, ribbed vaults, flying buttresses — turns cathedral walls into windows (Chartres, rebuilt after the 1194 fire). Islamic art, avoiding figures in religious settings, raises geometry, calligraphy, and pattern to a supreme level.",
+ ideas:["Images teach and mediate faith; realism gives way to symbolism.","Gold grounds and flatness signal a world beyond nature.","Gothic engineering turns walls into windows.","Islamic religious art develops calligraphy, geometry, and pattern to a supreme level."],
+ figures:[["Abbot Suger","Saint-Denis in the 1140s launched Gothic; light as theology."],["Justinian I","Built Hagia Sophia, 532–537."],["Giotto","c. 1300, pulling painting back to observed, solid, emotional figures — a preview of the Renaissance."]],
+ works:[["Featured","Chartres Cathedral","Master builders and glaziers of Chartres","Rebuilt 1194 – c. 1220","Stone and stained glass","Chartres, France","Most of its medieval glass survives — over 150 windows, the famous 'Chartres blue,' and mismatched spires."],
+ ["Companion","The Bayeux Tapestry — the Death of King Harold","Needleworkers, probably in England","c. 1070s","Wool embroidery on linen (the full work is nearly 70 metres)","Bayeux Museum, Bayeux, France","The Norman conquest as a comic strip with Latin captions — 'Here King Harold is killed'; Norman propaganda as well as record."],
+ ["Also see","Hagia Sophia","Anthemius of Tralles and Isidore of Miletus","532–537","Brick, stone, mosaic","Istanbul, Türkiye",""],
+ ["Also see","The Book of Kells","Insular monks, probably on Iona","c. 800","Ink and pigment on vellum","Trinity College Dublin",""]],
+ quiz:[["Why are Byzantine icons flat and gold?","To signal a timeless, heavenly realm rather than the everyday world"],["What did flying buttresses make possible?","They carried the roof's thrust outside, so walls could open into huge stained-glass windows"],["What did Islamic religious art develop instead of figures?","It generally avoided figures in religious settings and perfected calligraphy, geometry, and pattern"]]},
+{id:"renaissance",numeral:"Chapter IV",title:"The Renaissance",period:"Rebirth of the Classical World",dates:"c. 1400 – 1600",tagline:"Perspective, anatomy, and the artist as genius.",
+ intro:"Italian city-states revive classical antiquity and human confidence. Brunelleschi demonstrates linear perspective (c. 1415); the artist now studies anatomy, optics, and geometry, and signs the work. Leonardo dissects and invents sfumato; Michelangelo paints the Sistine ceiling (1508–1512). The ideas travel north — Dürer, the van Eycks and oil paint — and end in Mannerism.",
+ ideas:["Linear perspective creates believable, measurable space.","Humanism: classical antiquity and human capability at the centre.","Artists rise from craftsmen to named geniuses.","Oil paint and sfumato allow new subtlety."],
+ figures:[["Filippo Brunelleschi","Florence's dome; demonstrated linear perspective."],["Leonardo da Vinci","Painter, anatomist, engineer: the 'Renaissance man.'"],["Michelangelo","David, the Sistine ceiling; a sculptor first."],["Raphael","The School of Athens, 1509–1511."],["Jan van Eyck","Master of oil technique; the Arnolfini Portrait, 1434."]],
+ works:[["Featured","Mona Lisa","Leonardo da Vinci","c. 1503–1506 (and later)","Oil on poplar panel","Louvre Museum, Paris","Sfumato softens the corners of the eyes and mouth, so the expression seems to change and follow you; the sitter is generally identified as Lisa del Giocondo."],
+ ["Companion","The School of Athens","Raphael","1509–1511","Fresco","Apostolic Palace, Vatican City","Some fifty classical thinkers in a vast perspective hall: Plato points up, Aristotle down; Leonardo lends his face to Plato, Michelangelo sits as Heraclitus, Raphael himself at the far right."],
+ ["Also see","David","Michelangelo","1501–1504","Marble","Accademia Gallery, Florence","5.17 m tall, carved from a block other sculptors had abandoned, when Michelangelo was 26."],
+ ["Also see","The Birth of Venus","Sandro Botticelli","c. 1484–1486","Tempera on canvas","Uffizi Galleries, Florence","The first full-length female nude in Western painting since antiquity."]],
+ quiz:[["What is linear perspective?","A mathematical system for showing space receding convincingly on a flat surface"],["What is sfumato?","Soft, smoky blending with no hard edges"],["How did the artist's status change in the Renaissance?","Artists rose from craftsmen to celebrated intellectuals"]]},
+{id:"baroque",numeral:"Chapter V",title:"Baroque & the Dutch Golden Age",period:"Drama and Light",dates:"c. 1600 – 1750",tagline:"Movement, spectacle, and light bursting out of darkness.",
+ intro:"Baroque theatricality is backed by the Catholic Church answering the Reformation, and by absolute monarchs like Louis XIV: Caravaggio's spotlit street people act out Bible scenes; Bernini carves the Ecstasy of Saint Teresa (1647–1652); Versailles dazzles. In the Protestant Dutch Republic, a middle-class market buys landscapes, still lifes, and interiors instead — Vermeer, and Rembrandt's psychology.",
+ ideas:["Drama over balance: diagonal movement, the frozen climax.","Tenebrism, pioneered by Caravaggio.","Art as propaganda for the Counter-Reformation Church and absolute monarchs.","The Dutch market invents modern genres for middle-class homes."],
+ figures:[["Caravaggio","Spotlit realism; fled Rome after killing a man in 1606."],["Gian Lorenzo Bernini","The Ecstasy of Saint Teresa, 1647–1652."],["Rembrandt van Rijn","The Night Watch (1642) and a lifetime of self-portraits."],["Johannes Vermeer","Only about three dozen paintings firmly attributed."],["Artemisia Gentileschi","Judith Slaying Holofernes."]],
+ works:[["Featured","Girl with a Pearl Earring","Johannes Vermeer","c. 1665","Oil on canvas","Mauritshuis, The Hague","A 'tronie,' not a portrait — and the pearl is painted in essentially two strokes."],
+ ["Companion","The Night Watch","Rembrandt van Rijn","1642","Oil on canvas","Rijksmuseum, Amsterdam","A civic-guard portrait staged as street theatre; not a night scene at all — the varnish darkened."],
+ ["Also see","The Calling of Saint Matthew","Caravaggio","1599–1600","Oil on canvas","San Luigi dei Francesi, Rome",""],
+ ["Also see","Las Meninas","Diego Velázquez","1656","Oil on canvas","Prado Museum, Madrid","The royal couple appear only in the mirror."]],
+ quiz:[["What is tenebrism?","Extreme contrast between bright light and deep shadow"],["What powered Baroque drama?","The Counter-Reformation Church and absolute monarchs, using emotionally overwhelming art"],["What did the Dutch art market run on?","A prosperous middle class buying landscapes, still lifes, and domestic scenes for their homes"]]},
+{id:"romance",numeral:"Chapter VI",title:"Revolution & Romance",period:"Neoclassicism, Romanticism, Realism",dates:"c. 1750 – 1860",tagline:"Reason and revolution — then feeling strikes back.",
+ intro:"Pompeii is rediscovered and Neoclassicism becomes the house style of revolutions (David's Oath of the Horatii, 1784). Romanticism answers with feeling: Turner's storms, Friedrich's lone figures, Delacroix's Liberty. Then Realists like Courbet paint ordinary life — seriously, and large.",
+ ideas:["Neoclassicism serves Enlightenment and revolutionary ideals.","Romanticism: emotion, imagination, and wild nature over reason.","The sublime — awe mixed with terror.","Realism turns to ordinary contemporary life, painted seriously and large."],
+ figures:[["Jacques-Louis David","The Oath of the Horatii (1784); painter of the Revolution."],["J.M.W. Turner","Storms, light, and the dissolving world."],["Caspar David Friedrich","The Wanderer, c. 1818; lone figures before vast nature."],["Eugène Delacroix","Liberty Leading the People."],["Gustave Courbet","Painted only what he could see."]],
+ works:[["Featured","Liberty Leading the People","Eugène Delacroix","1830","Oil on canvas","Louvre Museum, Paris","The July Revolution of 1830: Liberty in a Phrygian cap, carrying the tricolour and a bayoneted musket. The state bought it — then hid it as too inflammatory."],
+ ["Companion","Wanderer above the Sea of Fog","Caspar David Friedrich","c. 1818","Oil on canvas","Hamburger Kunsthalle, Hamburg","A Rückenfigur, seen from behind — the viewer stands in the wanderer's boots."],
+ ["Also see","The Oath of the Horatii","Jacques-Louis David","1784","Oil on canvas","Louvre Museum, Paris",""],
+ ["Also see","The Third of May 1808","Francisco Goya","1814","Oil on canvas","Prado Museum, Madrid","Often called the first modern painting."]],
+ quiz:[["Neoclassicism vs Romanticism, in one line?","Reason, order, and classical virtue vs emotion, imagination, and nature"],["What is the sublime?","Awe mixed with terror before vast, powerful nature"],["Why did the French state hide Liberty Leading the People?","It was considered too inflammatory — an incitement to revolt"]]},
+{id:"impressionism",numeral:"Chapter VII",title:"Impressionism & Post-Impressionism",period:"Painting Modern Life",dates:"c. 1860 – 1900",tagline:"Out of the studio, into the light.",
+ intro:"In 1874 a group of artists exhibits independently; a critic mocks Monet's Impression, Sunrise and names a movement. En plein air painting is enabled by paint tubes, portable easels, synthetic pigments, and Japanese prints; the subject is modern Paris life. The Post-Impressionists then split four ways: Seurat's pointillist system, Cézanne's structure, Van Gogh's emotion, Gauguin's symbol.",
+ ideas:["En plein air and broken colour capture fleeting light.","Modern life becomes a worthy subject.","Independent exhibitions challenge the official Salon.","Post-Impressionism splits four ways: structure (Cézanne), system (Seurat), emotion (Van Gogh), symbol (Gauguin)."],
+ figures:[["Claude Monet","The series paintings: haystacks, cathedrals, water lilies."],["Berthe Morisot & Mary Cassatt","Central figures of the Impressionist circle."],["Paul Cézanne","Nature treated by 'the cylinder, the sphere, the cone.'"],["Vincent van Gogh","Emotion carried by colour and mark."],["Georges Seurat","Pointillism; the Grande Jatte, 1884–86."]],
+ works:[["Featured","The Starry Night","Vincent van Gogh","1889","Oil on canvas","Museum of Modern Art, New York","Painted from his asylum window at Saint-Rémy; the swirling sky is invention — and he considered it no masterpiece."],
+ ["Companion","A Sunday Afternoon on the Island of La Grande Jatte","Georges Seurat","1884–1886","Oil on canvas","Art Institute of Chicago","Two years of studies; pointillist touches that fuse in the viewer's eye."],
+ ["Also see","Impression, Sunrise","Claude Monet","1872","Oil on canvas","Musée Marmottan Monet, Paris","The painting that named a movement."],
+ ["Also see","The Card Players","Paul Cézanne","c. 1890–1892 (one of a series of five)","Oil on canvas","Metropolitan Museum of Art, New York (one version)",""]],
+ quiz:[["Where did 'Impressionism' get its name?","A critic mocking the title of Monet's Impression, Sunrise"],["Why lay colours down in separate, unmixed strokes?","Colours side by side blend in the viewer's eye and vibrate with light"],["Which is NOT a Post-Impressionist direction?","A return to invisible, perfectly smooth academic finish"]]},
+{id:"modern",numeral:"Chapter VIII",title:"Modern Movements",period:"The Avant-Gardes",dates:"c. 1900 – 1945",tagline:"Every rule gets broken — on purpose, and in manifestos.",
+ intro:"Fauvism (1905) unleashes arbitrary colour; Cubism (from 1907, Picasso and Braque) shows several viewpoints at once and switches off the single Renaissance viewpoint. Kandinsky and Mondrian take painting abstract. The First World War brings Dada, and Duchamp's Fountain (1917) — a readymade. Surrealism mines dreams and the unconscious; in 1937 Picasso answers the bombing of Guernica.",
+ ideas:["Cubism breaks the single viewpoint and depth; painting admits it is flat.","Abstraction needs no recognisable subject.","Dada and the readymade ask what makes something art.","Movements organise as avant-gardes, with manifestos and provocation."],
+ figures:[["Pablo Picasso","Co-inventor of Cubism; Guernica."],["Henri Matisse","Leader of the Fauves; cut-paper works in old age."],["Wassily Kandinsky","Concerning the Spiritual in Art, 1911."],["Marcel Duchamp","The readymades: from making to choosing."],["Piet Mondrian","Verticals, horizontals, primary colours."]],
+ works:[["Featured","Guernica","Pablo Picasso","1937","Oil on canvas (3.49 × 7.77 m)","Museo Reina Sofía, Madrid","Painted in weeks after the Nazi bombing of Guernica, in the black, white, and grey of newsprint. Picasso refused its return to Spain while Franco lived; it arrived in 1981."],
+ ["Companion","The Persistence of Memory","Salvador Dalí","1931","Oil on canvas","Museum of Modern Art, New York","Barely larger than a sheet of writing paper; the soft watches came from melting Camembert."],
+ ["Also see","Les Demoiselles d'Avignon","Pablo Picasso","1907","Oil on canvas","Museum of Modern Art, New York",""],
+ ["Also see","Fountain","Marcel Duchamp","1917 (original lost; authorised replicas)","Porcelain urinal, signed 'R. Mutt'","Replicas in several museums, incl. Tate Modern, London",""]],
+ quiz:[["What did Cubism do to perspective?","It abandoned the single fixed viewpoint, showing several angles at once on a flat surface"],["What is a readymade?","An ordinary manufactured object presented as art by the artist's choice"],["Why is Guernica in black, white, and grey?","It evokes newsprint and newsreel, stripping the scene to stark moral contrast"]]},
+{id:"contemporary",numeral:"Chapter IX",title:"Modern Times: Pop to Contemporary",period:"Art After 1945",dates:"1945 – today",tagline:"Art moves to New York, eats the supermarket, and goes global.",
+ intro:"After the war the centre shifts from Paris to New York: Abstract Expressionists — Pollock dripping and flinging paint, Rothko's hovering rectangles. Pop answers with the supermarket: Warhol's Campbell's Soup Cans (1962), 32 canvases. Minimalism and Conceptual art reduce art to object or idea. Contemporary art is global and plural — feminist and postcolonial voices, performance, video, installation, Kusama's infinity rooms, Ai Weiwei's political testimony. There is no single style now — which is itself the style.",
+ ideas:["Abstract Expressionism moves the centre to New York.","Pop Art imports mass media and consumer goods.","Minimalism and Conceptual art reduce art to object or idea.","Contemporary art is global and plural."],
+ figures:[["Jackson Pollock","The action painter; drip paintings, 1947–1950."],["Andy Warhol","Pop's central figure; the Soup Cans."],["Yayoi Kusama","Polka dots and Infinity Mirror Rooms."],["Jean-Michel Basquiat","From SAMO street art to the gallery; died at 27."],["Ai Weiwei","Sunflower Seeds (2010); art as political testimony."]],
+ works:[["Featured","Campbell's Soup Cans","Andy Warhol","1962","Synthetic polymer paint and silkscreen on 32 canvases","Museum of Modern Art, New York","One canvas per flavour, displayed like a grocery shelf; Warhol ate soup for lunch for twenty years."],
+ ["Companion","Autumn Rhythm (Number 30)","Jackson Pollock","1950","Enamel paint on canvas","Metropolitan Museum of Art, New York","The canvas lay on the barn floor and was worked from all four sides — 'action painting,' in Harold Rosenberg's phrase."],
+ ["Also see","No. 61 (Rust and Blue)","Mark Rothko","1953","Oil on canvas","Museum of Contemporary Art, Los Angeles",""],
+ ["Also see","Sunflower Seeds","Ai Weiwei","2010","100 million hand-painted porcelain seeds","Originally Tate Modern, London (Turbine Hall)",""]],
+ quiz:[["What changed after World War II?","The art world's centre shifted from Paris to New York"],["What question do the Soup Cans ask?","Whether art and commercial imagery really differ — and what repetition does to meaning"],["What defines contemporary art?","It is global and plural: many media, many cultures, no single ruling style"]]}
+];
+/* ============ APP ============ */
+const ALL_WORKS=[]; CHAPTERS.forEach(ch=>ch.works.forEach(w=>ALL_WORKS.push({ch:ch,w})));
+const ALL_FIGURES=[]; CHAPTERS.forEach(ch=>ch.figures.forEach(f=>ALL_FIGURES.push({ch:ch,f})));
+const ALL_QUIZ=[]; CHAPTERS.forEach(ch=>ch.quiz.forEach(q=>ALL_QUIZ.push({ch:ch,q:q[0],a:q[1]})));
+const ANSWER_POOL=ALL_QUIZ.map(x=>x.a);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cardState=store.get("ah101-cards",{});
+let doneChapters=store.get("ah101-done",{});
+let bestScore=store.get("ah101-best",0);
+function saveCards(){store.set("ah101-cards",cardState)} function saveDone(){store.set("ah101-done",doneChapters)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function showView(v){
+  ["chapters","chapter","cards","quiz"].forEach(x=>{document.getElementById("view-"+x).style.display="none"});
+  document.getElementById("view-"+v).style.display="block";
+  ["chapters","cards","quiz"].forEach(x=>document.getElementById("tab-"+x).classList.toggle("active",x===v||(v==="chapter"&&x==="chapters")));
+  window.scrollTo(0,0);
+}
+function renderChapters(){
+  const el=document.getElementById("view-chapters");
+  let h='<p class="muted">Your progress: <b>'+Object.keys(doneChapters).length+' / '+CHAPTERS.length+'</b> chapters completed · Best quiz score: <b>'+bestScore+' / 20</b>.</p><div class="prog"><i style="width:'+Math.round(Object.keys(doneChapters).length/CHAPTERS.length*100)+'%"></i></div>';
+  CHAPTERS.forEach(ch=>{
+    h+='<div class="lesson-card" onclick="openChapter(\''+ch.id+'\')"><div><div class="t">'+esc(ch.numeral)+' · '+esc(ch.title)+'</div><div class="s">'+esc(ch.period)+' · '+esc(ch.dates)+' — '+esc(ch.tagline)+'</div></div>'+(doneChapters[ch.id]?'<span class="done-badge">✓ Done</span>':'')+'</div>';
+  });
+  el.innerHTML=h;
+}
+function findChapter(id){return CHAPTERS.find(c=>c.id===id)}
+function openChapter(id){
+  const ch=findChapter(id);
+  let h='<button class="backbtn" onclick="renderChapters();showView(\'chapters\')">← All chapters</button>';
+  h+='<section class="panel"><h3>'+esc(ch.numeral)+' · '+esc(ch.title)+'</h3><div class="muted">'+esc(ch.period)+' · '+esc(ch.dates)+'</div><p><i>'+esc(ch.tagline)+'</i></p><p>'+esc(ch.intro)+'</p></section>';
+  h+='<section class="panel"><h3>Key ideas</h3><ul>'+ch.ideas.map(i=>'<li>'+esc(i)+'</li>').join("")+'</ul></section>';
+  h+='<section class="panel"><h3>Key figures</h3>'+ch.figures.map(f=>'<p><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</p>').join("")+'</section>';
+  h+='<section class="panel"><h3>The works</h3>';
+  ch.works.forEach(w=>{
+    h+='<div class="work"><span class="kind">'+esc(w[0])+'</span><div class="wt">'+esc(w[1])+'</div><div class="wm">'+esc(w[2])+' · '+esc(w[3])+' · '+esc(w[4])+'<br>'+esc(w[5])+'</div>'+(w[6]?'<div class="wn">'+esc(w[6])+'</div>':'')+'</div>';
+  });
+  h+='</section>';
+  h+='<section class="panel"><h3>Chapter quiz</h3><div id="chquiz-'+ch.id+'"></div><div class="rowbtns"><button class="primary" onclick="runChapterQuiz(\''+ch.id+'\')">Start the 3 questions</button><button onclick="toggleDone(\''+ch.id+'\')">'+(doneChapters[ch.id]?'✓ Completed — tap to undo':'Mark chapter complete')+'</button><button onclick="startCards(\'works\')">🃏 Study the works</button></div></section>';
+  document.getElementById("view-chapter").innerHTML=h;
+  showView("chapter");
+}
+function toggleDone(id){ if(doneChapters[id])delete doneChapters[id]; else doneChapters[id]=true; saveDone(); openChapter(id); }
+function mcOptions(ans){
+  const opts=[ans]; const pool=ANSWER_POOL.filter(a=>a!==ans);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=pool[i];pool[i]=pool[j];pool[j]=t}
+  for(const p of pool){ if(opts.length>=4)break; opts.push(p); }
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=opts[i];opts[i]=opts[j];opts[j]=t}
+  return opts;
+}
+let chQuizState={};
+function runChapterQuiz(id){
+  const ch=findChapter(id); chQuizState={id:id,idx:0,score:0,answered:false};
+  renderChapterQuiz();
+}
+function renderChapterQuiz(){
+  const st=chQuizState; const ch=findChapter(st.id); const box=document.getElementById("chquiz-"+st.id);
+  if(st.idx>=ch.quiz.length){ box.innerHTML='<p><b>Chapter score: '+st.score+' / '+ch.quiz.length+'</b></p>'; return; }
+  const q=ch.quiz[st.idx]; const opts=mcOptions(q[1]); st.opts=opts;
+  let h='<p class="muted">Question '+(st.idx+1)+' / '+ch.quiz.length+'</p><div class="quizq">'+esc(q[0])+'</div>';
+  opts.forEach((o,i)=>{ h+='<button class="opt" onclick="answerChapterQuiz(this,'+i+')">'+esc(o)+'</button>'; });
+  h+='<div id="chquiz-next"></div>';
+  box.innerHTML=h;
+}
+function answerChapterQuiz(btn,idx){
+  const st=chQuizState; if(st.answered)return; st.answered=true;
+  const ch=findChapter(st.id); const q=ch.quiz[st.idx]; const right=st.opts[idx]===q[1];
+  if(right)st.score++;
+  document.querySelectorAll("#chquiz-"+st.id+" .opt").forEach(b=>{ if(b.textContent===q[1])b.classList.add("right"); else if(b===btn)b.classList.add("wrong"); });
+  document.getElementById("chquiz-next").innerHTML='<p>'+(right?'✅ Correct!':'❌ The answer is: <b>'+esc(q[1])+'</b>')+'</p><div class="rowbtns"><button class="primary" onclick="chQuizState.idx++;chQuizState.answered=false;renderChapterQuiz()">Next →</button></div>';
+}
+/* ---- Flashcards ---- */
+let deck=[],deckIdx=0,flipped=false;
+function startCards(kind){
+  if(kind==="figures")deck=ALL_FIGURES.map(e=>({id:"fig-"+e.ch.id+"-"+e.f[0],front:e.f[0],back:e.f[1]+"\n("+e.ch.numeral+" · "+e.ch.title+")"}));
+  else deck=ALL_WORKS.map(e=>({id:"work-"+e.ch.id+"-"+e.w[1],front:e.w[1],back:e.w[2]+" · "+e.w[3]+"\n"+e.w[4]+"\n"+e.w[5]+(e.w[6]?"\n"+e.w[6]:"")}));
+  deckIdx=0; flipped=false; showView("cards"); renderCard();
+}
+function renderCard(){
+  const el=document.getElementById("view-cards");
+  if(!deck.length){el.innerHTML='<p class="muted center">No cards in this deck yet.</p>';return}
+  const c=deck[deckIdx]; const st=cardState[c.id]||0;
+  const known=deck.filter(x=>(cardState[x.id]||0)===2).length;
+  let h='<p class="center muted">Card '+(deckIdx+1)+' / '+deck.length+' · '+known+' known in this deck</p><div class="prog"><i style="width:'+Math.round(known/deck.length*100)+'%"></i></div>';
+  h+='<div class="flash'+(flipped?' flipped':'')+'" onclick="flipped=!flipped;renderCard()"><div class="flash-inner"><div class="face"><div class="big">'+esc(c.front)+'</div><div class="small">Tap to flip</div></div><div class="face back"><div style="font-size:16.5px;white-space:pre-line">'+esc(c.back)+'</div></div></div></div>';
+  h+='<div class="statebtns"><button onclick="setState(0)">○ New</button><button class="'+(st===1?'sel-learning':'')+'" onclick="setState(1)">◐ Learning</button><button class="'+(st===2?'sel-known':'')+'" onclick="setState(2)">● Known</button></div>';
+  h+='<div class="statebtns"><button onclick="moveCard(-1)">← Prev</button><button onclick="shuffleDeck()">🔀 Shuffle</button><button onclick="moveCard(1)">Next →</button></div>';
+  h+='<div class="rowbtns" style="justify-content:center"><button onclick="startCards(\'works\')">🖼 All 40 works</button><button onclick="startCards(\'figures\')">👤 All 44 figures</button></div>';
+  el.innerHTML=h;
+}
+function setState(s){ const c=deck[deckIdx]; cardState[c.id]=s; saveCards(); renderCard(); }
+function moveCard(d){ deckIdx=(deckIdx+d+deck.length)%deck.length; flipped=false; renderCard(); }
+function shuffleDeck(){ for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=deck[i];deck[i]=deck[j];deck[j]=t} deckIdx=0; flipped=false; renderCard(); }
+/* ---- Quiz (the course's own 30 questions) ---- */
+let quiz=[],quizIdx=0,quizScore=0,quizAnswered=false,quizOpts=[];
+function startQuiz(){
+  quiz=ALL_QUIZ.slice();
+  for(let i=quiz.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=quiz[i];quiz[i]=quiz[j];quiz[j]=t}
+  quiz=quiz.slice(0,20); quizIdx=0; quizScore=0; quizAnswered=false; showView("quiz"); renderQuiz();
+}
+function renderQuiz(){
+  const el=document.getElementById("view-quiz");
+  if(quizIdx>=quiz.length){
+    if(quizScore>bestScore){bestScore=quizScore;store.set("ah101-best",bestScore)}
+    el.innerHTML='<section class="panel center"><h3>Quiz complete</h3><p style="font-size:22px">Score: <b>'+quizScore+' / '+quiz.length+'</b></p><p class="muted">Drawn from the course\'s own 30 chapter questions.</p><div class="rowbtns" style="justify-content:center"><button class="primary" onclick="startQuiz()">↻ New quiz</button><button onclick="renderChapters();showView(\'chapters\')">Back to chapters</button></div></section>'; return;
+  }
+  const q=quiz[quizIdx]; quizOpts=mcOptions(q.a);
+  let h='<p class="muted">Question '+(quizIdx+1)+' / '+quiz.length+' · '+esc(q.ch.numeral)+' · Score '+quizScore+'</p><div class="quizq">'+esc(q.q)+'</div>';
+  quizOpts.forEach((o,i)=>{ h+='<button class="opt" onclick="answerQuiz(this,'+i+')">'+esc(o)+'</button>'; });
+  h+='<div id="quiz-next"></div>';
+  el.innerHTML=h;
+}
+function answerQuiz(btn,idx){
+  if(quizAnswered)return; quizAnswered=true;
+  const q=quiz[quizIdx]; const right=quizOpts[idx]===q.a;
+  if(right)quizScore++;
+  document.querySelectorAll("#view-quiz .opt").forEach(b=>{ if(b.textContent===q.a)b.classList.add("right"); else if(b===btn)b.classList.add("wrong"); });
+  document.getElementById("quiz-next").innerHTML='<p>'+(right?'✅ Correct!':'❌ The answer is: <b>'+esc(q.a)+'</b>')+'</p><div class="rowbtns"><button class="primary" onclick="quizIdx++;quizAnswered=false;renderQuiz()">Next →</button></div>';
+}
+renderChapters();
+</script>
+</body>
+</html>
